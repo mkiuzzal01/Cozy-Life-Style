@@ -49,7 +49,50 @@ const AuthProvider = ({ children }) => {
     });
   };
 
-  return null;
+  const successToast = (text) => {
+    return toast.success(text, {
+      position: "bottom-center",
+    });
+  };
+
+  const errorToast = (text) => {
+    return toast.error(text, {
+      position: "bottom-center",
+    });
+  };
+  const warningToast = (text) => {
+    return toast.warn(text, {
+      position: "bottom-center",
+    });
+  };
+  useEffect(() => {
+    setLoading(true);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+      return () => {
+        unsubscribe();
+      };
+    });
+  }, []);
+  const shareTools = {
+    user,
+    isLoading,
+    registerUser,
+    logInUser,
+    logInWithGoogle,
+    logInWithGithub,
+    logOut,
+    profileUpdate,
+    successToast,
+    errorToast,
+    warningToast,
+  };
+  return (
+    <div>
+      <AuthContext.Provider value={shareTools}>{children}</AuthContext.Provider>
+    </div>
+  );
 };
 
 export default AuthProvider;
