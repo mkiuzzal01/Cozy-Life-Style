@@ -43,9 +43,62 @@ const router = createBrowserRouter([
         ),
       },
       {
-
-    ]
-  }
+        path: "/State_Card_Details/:id",
+        loader: async ({ params }) => {
+          return axios.get("/residential.json").then((result) => {
+            const states = result.data;
+            const info = states.find((state) => state.id == params.id);
+            return info;
+          });
+        },
+        element: (
+          <ProtectedRoute>
+            <State_Card_Details></State_Card_Details>
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/UpdateProfile",
+        element: (
+          <ProtectedRoute>
+            <Update_Profile></Update_Profile>
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/UserProfile",
+        element: (
+          <ProtectedRoute>
+            <User_Profile></User_Profile>
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/LogIn",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <LogIn></LogIn>
+          </Suspense>
+        ),
+      },
+      {
+        path: "/Register",
+        element: (
+          <Suspense fallback={<Loading></Loading>}>
+            <Register></Register>
+          </Suspense>
+        ),
+      },
+      {
+        path: "Contact_Us",
+        element: (
+          <ProtectedRoute>
+            <Contact_Us></Contact_Us>
+          </ProtectedRoute>
+        ),
+      },
+    ],
+  },
 ]);
 
 export default router;
